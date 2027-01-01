@@ -1,0 +1,18 @@
+{
+  "paymentCustomization": {
+    "metafield": {
+      "jsonValue": {
+        "enabled": true,
+        "locations": { "gid://shopify/CompanyLocation/123": "standard" },
+        "tiers": { "standard": { "netDays": 30, "orderReview": true } }
+      }
+    }
+  },
+  "cart": {
+    "buyerIdentity": {
+      "purchasingCompany": {
+        "location": { "id": "gid://shopify/CompanyLocation/123" }
+      }
+    }
+  }
+}
