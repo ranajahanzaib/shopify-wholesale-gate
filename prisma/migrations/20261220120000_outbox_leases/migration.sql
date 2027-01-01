@@ -1,0 +1,4 @@
+ALTER TABLE "Outbox"
+  ADD COLUMN "attempts" INTEGER NOT NULL DEFAULT 0,
+  ADD COLUMN "leaseUntil" TIMESTAMP(3),
+  ADD COLUMN "lastError" TEXT;

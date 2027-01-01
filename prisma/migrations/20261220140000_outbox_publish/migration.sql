@@ -1,0 +1,1 @@
+ALTER TABLE "Outbox" ADD COLUMN "queuedAt" TIMESTAMP(3);

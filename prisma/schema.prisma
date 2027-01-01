@@ -1,0 +1,263 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
+// enough when changing adapters.
+// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
+datasource db {
+  provider = "postgresql"
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model Shop {
+  privacyRequests PrivacyRequest[]
+  presets         ApprovalPreset[]
+  id              String           @id @default(uuid())
+  domain          String           @unique
+  installed       Boolean          @default(true)
+  settings        Json             @default("{}")
+  createdAt       DateTime         @default(now())
+  applications    Application[]
+  events          AuditEvent[]
+  users           MerchantUser[]
+}
+
+model PrivacyRequest {
+  id         String    @id @default(uuid())
+  shopId     String
+  shop       Shop      @relation(fields: [shopId], references: [id])
+  requestId  String
+  email      String?
+  preparedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@unique([shopId, requestId])
+}
+
+model ApprovalPreset {
+  id        String   @id @default(uuid())
+  shopId    String
+  shop      Shop     @relation(fields: [shopId], references: [id])
+  name      String
+  settings  Json
+  enabled   Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([shopId, enabled])
+}
+
+model WorkerHeartbeat {
+  id     String   @id
+  seenAt DateTime @updatedAt
+}
+
+model MerchantUser {
+  id      String @id @default(uuid())
+  shopId  String
+  shop    Shop   @relation(fields: [shopId], references: [id])
+  staffId String
+  role    String
+
+  @@unique([shopId, staffId])
+}
+
+model Application {
+  companySync   CompanySync?
+  changes       CommercialChange[]
+  id            String              @id @default(uuid())
+  shopId        String
+  shop          Shop                @relation(fields: [shopId], references: [id])
+  reference     String              @unique
+  business      String
+  country       String
+  email         String
+  payload       Json
+  status        String              @default("Submitted")
+  emailVerified Boolean             @default(false)
+  reviewer      String?
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  decisions     Decision[]
+  workflow      Workflow?
+  documents     Document[]
+  reapprovals   ReapprovalRequest[]
+  notes         ApplicationNote[]
+
+  @@index([shopId, status, createdAt])
+}
+
+model CompanySync {
+  previousSnapshot Json?
+  applicationId    String      @id
+  application      Application @relation(fields: [applicationId], references: [id])
+  snapshot         Json
+  fingerprint      String
+  drift            Boolean     @default(false)
+  syncedAt         DateTime    @default(now())
+}
+
+model CommercialChange {
+  id               String      @id @default(uuid())
+  applicationId    String
+  application      Application @relation(fields: [applicationId], references: [id])
+  locationId       String
+  previous         Json
+  proposed         Json
+  fingerprint      String
+  reason           String
+  requestedBy      String
+  approvedBy       String?
+  authorizedScopes String?
+  state            String      @default("Proposed")
+  error            String?
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  @@index([applicationId, createdAt])
+}
+
+model Decision {
+  id            String      @id @default(uuid())
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id])
+  actor         String
+  outcome       String
+  settings      Json
+  createdAt     DateTime    @default(now())
+}
+
+model Workflow {
+  id            String      @id @default(uuid())
+  applicationId String      @unique
+  application   Application @relation(fields: [applicationId], references: [id])
+  step          String      @default("PREFLIGHT")
+  state         String      @default("PENDING")
+  remoteId      String?
+  error         String?
+  attempts      Int         @default(0)
+  updatedAt     DateTime    @updatedAt
+}
+
+model Document {
+  expiryState       String      @default("Current")
+  mimeType          String      @default("application/pdf")
+  sizeBytes         Int         @default(0)
+  checksum          String      @default("")
+  scanStatus        String      @default("Quarantined")
+  category          String      @default("Resale certificate")
+  jurisdiction      String?
+  certificateNumber String?
+  issuedAt          DateTime?
+  reviewedBy        String?
+  reviewedAt        DateTime?
+  id                String      @id @default(uuid())
+  applicationId     String
+  application       Application @relation(fields: [applicationId], references: [id])
+  objectKey         String      @unique
+  name              String
+  expiresAt         DateTime?
+  review            String      @default("Pending")
+  createdAt         DateTime    @default(now())
+}
+
+model AuditEvent {
+  id        String   @id @default(uuid())
+  shopId    String
+  shop      Shop     @relation(fields: [shopId], references: [id])
+  actor     String
+  action    String
+  entity    String
+  createdAt DateTime @default(now())
+
+  @@index([shopId, createdAt])
+}
+
+model Outbox {
+  attempts   Int       @default(0)
+  leaseUntil DateTime?
+  queuedAt   DateTime?
+  lastError  String?
+  id         String    @id @default(uuid())
+  shopId     String
+  kind       String
+  key        String    @unique
+  payload    Json
+  delivered  Boolean   @default(false)
+  createdAt  DateTime  @default(now())
+
+  @@index([delivered, createdAt])
+}
+
+model Token {
+  id        String   @id @default(uuid())
+  digest    String   @unique
+  shopId    String
+  purpose   String
+  payload   Json
+  expiresAt DateTime
+  used      Boolean  @default(false)
+}
+
+model ReapprovalRequest {
+  id            String      @id @default(uuid())
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id])
+  documentId    String      @unique
+  state         String      @default("Open")
+  createdAt     DateTime    @default(now())
+  resolvedAt    DateTime?
+}
+
+model RateLimit {
+  shopId    String
+  bucket    String
+  count     Int      @default(0)
+  expiresAt DateTime
+
+  @@id([shopId, bucket])
+  @@index([expiresAt])
+}
+
+model SavedView {
+  id     String @id @default(uuid())
+  shopId String
+  actor  String
+  name   String
+  query  String
+
+  @@unique([shopId, actor, name])
+}
+
+model ApplicationNote {
+  id            String      @id @default(uuid())
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id])
+  actor         String
+  kind          String
+  body          String
+  createdAt     DateTime    @default(now())
+}
