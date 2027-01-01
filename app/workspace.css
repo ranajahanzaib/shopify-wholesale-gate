@@ -1,0 +1,388 @@
+:root {
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #e7edf5;
+  background: #0d1117;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+a {
+  color: #82b6fa;
+  text-decoration: underline;
+}
+a:hover {
+  text-decoration: underline;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+.primary {
+  cursor: pointer;
+  background: #63d6a7;
+  color: #10261e;
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 17px;
+  font-weight: 650;
+  display: inline-block;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #74a9f8;
+  outline-offset: 3px;
+}
+.workspace {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+}
+aside {
+  border-right: 1px solid #2a3442;
+  background: #111720;
+  padding: 26px 18px;
+  display: flex;
+  flex-direction: column;
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+.brand small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  color: #a2afc0;
+  margin-top: 4px;
+}
+.mark {
+  background: #63d6a7;
+  color: #10261e;
+  border-radius: 9px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+}
+.navlabel,
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 1.7px;
+  color: #a2afc0;
+  font-weight: 700;
+}
+.navlabel {
+  margin: 46px 10px 12px;
+}
+nav a {
+  text-decoration: none;
+  display: block;
+  padding: 12px;
+  color: #d6dfeb;
+  border-radius: 6px;
+}
+nav a:hover {
+  background: #1c232e;
+}
+.asidefoot {
+  margin-top: auto;
+  color: #a2afc0;
+  font-size: 13px;
+  padding: 16px 0;
+}
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #63d6a7;
+  margin-right: 6px;
+}
+main {
+  min-width: 0;
+}
+.workspace main {
+  padding: 36px clamp(20px, 4vw, 64px);
+  max-width: 1600px;
+  width: 100%;
+  margin: auto;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 10px 0 28px;
+}
+h1 {
+  font-size: 36px;
+  letter-spacing: -1.6px;
+  margin: 0;
+}
+h2 {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+p {
+  color: #a2afc0;
+  line-height: 1.5;
+  margin: 6px 0;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.metric,
+.panel {
+  background: #151b23;
+  border: 1px solid #2a3442;
+  border-radius: 10px;
+}
+.metric {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.metric span,
+.metric small {
+  color: #a2afc0;
+}
+.metric strong {
+  font-size: 34px;
+  font-variant-numeric: tabular-nums;
+}
+.panel {
+  padding: 22px;
+  margin-top: 20px;
+  overflow: auto;
+}
+.panelhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.barrow {
+  display: grid;
+  grid-template-columns: 150px 1fr 32px;
+  gap: 12px;
+  align-items: center;
+  margin: 14px 0;
+}
+.track {
+  background: #242e3a;
+  height: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: #63d6a7;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+th,
+td {
+  padding: 13px 10px;
+  border-bottom: 1px solid #2a3442;
+}
+th {
+  color: #a2afc0;
+  font-size: 12px;
+}
+td {
+  font-size: 14px;
+}
+.status {
+  display: inline-block;
+  border: 1px solid #69552e;
+  color: #f0ba65;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.good {
+  color: #63d6a7;
+  border-color: #356b58;
+}
+.bad {
+  color: #f07878;
+  border-color: #754348;
+}
+label {
+  display: block;
+  margin: 12px 0 5px;
+  color: #dce5f0;
+}
+input,
+select,
+textarea {
+  background: #0d1117;
+  color: #e7edf5;
+  border: 1px solid #384557;
+  border-radius: 6px;
+  padding: 10px;
+  width: 100%;
+}
+form button {
+  margin: 12px 8px 0 0;
+}
+.formgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.public {
+  max-width: 760px;
+  margin: 32px auto;
+  padding: 24px;
+}
+.error {
+  color: #ff9999;
+}
+@media (max-width: 850px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  aside {
+    padding: 14px;
+    border-right: 0;
+    border-bottom: 1px solid #2a3442;
+  }
+  nav {
+    display: flex;
+  }
+  .navlabel,
+  .asidefoot {
+    display: none;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .formgrid {
+    grid-template-columns: 1fr;
+  }
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .metric {
+    padding: 12px;
+  }
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+.reviewgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.reviewgrid dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 950px) {
+  .reviewgrid {
+    grid-template-columns: 1fr;
+  }
+}
+.range {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.range label {
+  margin: 0;
+  min-width: 160px;
+}
+.range button {
+  margin: 0;
+}
+.metrics {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+@media (max-width: 1000px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Embedded pages use Shopify's page, section and badge components. */
+:root:has(.polaris-workspace) {
+  color-scheme: light;
+  background: #f1f1f1;
+  color: #303030;
+}
+.polaris-workspace {
+  padding: 20px;
+}
+.polaris-workspace p,
+.polaris-workspace label,
+.polaris-workspace th {
+  color: #454545;
+}
+.polaris-workspace input,
+.polaris-workspace select,
+.polaris-workspace textarea {
+  background: white;
+  color: #303030;
+  border-color: #8a8a8a;
+}
+.polaris-workspace .polaris-panel {
+  display: block;
+  margin-top: 16px;
+}
+.polaris-workspace .metric {
+  background: white;
+  border-color: #d2d2d2;
+}
+.polaris-workspace .metric span,
+.polaris-workspace .metric small {
+  color: #454545;
+}
+.polaris-workspace a {
+  color: #005bd3;
+}
+.polaris-workspace button,
+.polaris-workspace .primary {
+  background: #303030;
+  color: white;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: auto;
+  padding: 0;
+  margin: 0 0.4rem 0 0;
+  vertical-align: middle;
+}

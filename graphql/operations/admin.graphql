@@ -1,0 +1,306 @@
+query Readiness {
+  shop {
+    plan {
+      publicDisplayName
+      shopifyPlus
+      partnerDevelopment
+    }
+  }
+  paymentTermsTemplates {
+    id
+    name
+  }
+}
+query FindCompany($query: String!) {
+  companies(first: 20, query: $query) {
+    nodes {
+      id
+      name
+      externalId
+    }
+  }
+}
+query FindCustomer($query: String!) {
+  customers(first: 20, query: $query) {
+    nodes {
+      id
+      defaultEmailAddress {
+        emailAddress
+      }
+      companyContactProfiles {
+        id
+      }
+    }
+  }
+}
+mutation CreateCompany($input: CompanyCreateInput!) {
+  companyCreate(input: $input) {
+    company {
+      id
+      name
+      externalId
+      mainContact {
+        id
+      }
+      locations(first: 10) {
+        nodes {
+          id
+          name
+        }
+      }
+      contactRoles(first: 20) {
+        nodes {
+          id
+          name
+        }
+      }
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
+mutation AssignRole($location: ID!, $roles: [CompanyLocationRoleAssign!]!) {
+  companyLocationAssignRoles(
+    companyLocationId: $location
+    rolesToAssign: $roles
+  ) {
+    roleAssignments {
+      id
+      role {
+        id
+      }
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
+mutation AddCatalog($catalog: ID!, $location: ID!) {
+  catalogContextUpdate(
+    catalogId: $catalog
+    contextsToAdd: { companyLocationIds: [$location] }
+  ) {
+    catalog {
+      id
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
+query VerifyCompany($id: ID!) {
+  company(id: $id) {
+    id
+    name
+    externalId
+    contactRoles(first: 20) {
+      pageInfo {
+        hasNextPage
+      }
+      nodes {
+        id
+        name
+      }
+    }
+    mainContact {
+      id
+      roleAssignments(first: 20) {
+        pageInfo {
+          hasNextPage
+        }
+        nodes {
+          id
+          role {
+            id
+            name
+          }
+          companyLocation {
+            id
+          }
+        }
+      }
+    }
+    locations(first: 20) {
+      pageInfo {
+        hasNextPage
+      }
+      nodes {
+        id
+        name
+        externalId
+        taxSettings {
+          taxExempt
+        }
+        catalogs(first: 20) {
+          pageInfo {
+            hasNextPage
+          }
+          nodes {
+            id
+          }
+        }
+        buyerExperienceConfiguration {
+          checkoutToDraft
+          editableShippingAddress
+          paymentTermsTemplate {
+            id
+          }
+        }
+      }
+    }
+  }
+}
+mutation RevokeRole($location: ID!, $assignments: [ID!]!) {
+  companyLocationRevokeRoles(
+    companyLocationId: $location
+    rolesToRevoke: $assignments
+  ) {
+    revokedRoleAssignmentIds
+    userErrors {
+      field
+      message
+    }
+  }
+}
+
+mutation UpdateCommercialLocation(
+  $location: ID!
+  $input: CompanyLocationUpdateInput!
+) {
+  companyLocationUpdate(companyLocationId: $location, input: $input) {
+    companyLocation {
+      id
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
+mutation UpdateLocationTax($location: ID!, $exempt: Boolean!) {
+  companyLocationTaxSettingsUpdate(
+    companyLocationId: $location
+    taxExempt: $exempt
+  ) {
+    userErrors {
+      field
+      message
+    }
+  }
+}
+query Options {
+  catalogs(first: 100, type: COMPANY_LOCATION) {
+    nodes {
+      id
+      title
+      status
+      __typename
+    }
+  }
+}
+query CheckCatalog($id: ID!) {
+  catalog(id: $id) {
+    id
+    status
+    __typename
+  }
+}
+query Markets($after: String) {
+  markets(first: 20, after: $after) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      id
+      name
+      status
+      conditions {
+        companyLocationsCondition {
+          applicationLevel
+        }
+      }
+      catalogs(first: 10) {
+        pageInfo {
+          hasNextPage
+        }
+        nodes {
+          id
+          title
+          status
+        }
+      }
+    }
+  }
+}
+mutation AddMarketLocation($market: ID!, $location: ID!) {
+  marketUpdate(
+    id: $market
+    input: {
+      conditions: {
+        conditionsToAdd: {
+          companyLocationsCondition: { companyLocationIds: [$location] }
+        }
+      }
+    }
+  ) {
+    market {
+      id
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
+query CompanyList($after: String) {
+  companies(first: 50, after: $after) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      id
+      name
+      externalId
+    }
+  }
+}
+
+mutation AssignCustomer($company: ID!, $customer: ID!) {
+  companyAssignCustomerAsContact(companyId: $company, customerId: $customer) {
+    companyContact {
+      id
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
+mutation AssignMainContact($company: ID!, $contact: ID!) {
+  companyAssignMainContact(companyId: $company, companyContactId: $contact) {
+    company {
+      id
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
+mutation CreateLocation($company: ID!, $input: CompanyLocationInput!) {
+  companyLocationCreate(companyId: $company, input: $input) {
+    companyLocation {
+      id
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}

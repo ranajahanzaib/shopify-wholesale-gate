@@ -1,0 +1,35 @@
+import { index, route, type RouteConfig } from "@react-router/dev/routes";
+export default [
+  index("routes/_index/route.tsx"),
+  route("app", "routes/app.tsx", [
+    index("routes/app._index.tsx"),
+    route("applications", "routes/app.applications.tsx", [
+      index("routes/app.applications._index.tsx"),
+      route(":id", "routes/app.applications.$id.tsx"),
+    ]),
+    route("companies", "routes/app.companies.tsx", [
+      index("routes/app.companies._index.tsx"),
+      route(":id", "routes/app.companies.$id.tsx"),
+    ]),
+    route("operations", "routes/app.operations.tsx"),
+    route("reapproval", "routes/app.reapproval.tsx"),
+    route("settings", "routes/app.settings.tsx"),
+    route("notifications", "routes/app.notifications.tsx"),
+    route("resources/:kind", "routes/app.resources.$kind.tsx"),
+    route("privacy/:id", "routes/app.privacy.$id.tsx"),
+    route("repair", "routes/app.repair.tsx"),
+    route("export", "routes/app.export.tsx"),
+  ]),
+  route("apply", "routes/apply.tsx"),
+  route("proxy/apply", "routes/proxy.apply.tsx"),
+  route("verify", "routes/verify.tsx"),
+  route("respond", "routes/respond.tsx"),
+  route("demo-mail", "routes/demo-mail.tsx"),
+  route("documents/:id", "routes/documents.$id.tsx"),
+  route("health", "routes/health.ts"),
+  route("auth/login", "routes/auth.login/route.tsx"),
+  route("auth/*", "routes/auth.$.tsx"),
+  route("webhooks/app/uninstalled", "routes/webhooks.app.uninstalled.tsx"),
+  route("webhooks/app/scopes_update", "routes/webhooks.app.scopes_update.tsx"),
+  route("webhooks/compliance", "routes/webhooks.compliance.tsx"),
+] satisfies RouteConfig;

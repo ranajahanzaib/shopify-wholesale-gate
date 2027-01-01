@@ -1,0 +1,33 @@
+name = "WholesaleGate"
+client_id = ""
+application_url = "https://wholesale-gate.example"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[access_scopes]
+scopes = "write_companies,read_customers,write_products,read_markets,write_markets,write_app_proxy"
+
+[auth]
+redirect_urls = ["https://wholesale-gate.example/auth/callback", "https://wholesale-gate.example/auth/shopify/callback", "https://wholesale-gate.example/api/auth/callback"]
+
+[app_proxy]
+url = "/proxy/apply"
+subpath = "wholesale"
+prefix = "apps"
+
+[webhooks]
+api_version = "2026-10"
+
+[[webhooks.subscriptions]]
+topics = ["app/uninstalled"]
+uri = "/webhooks/app/uninstalled"
+
+[[webhooks.subscriptions]]
+topics = ["app/scopes_update"]
+uri = "/webhooks/app/scopes_update"
+
+[[webhooks.subscriptions]]
+compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+uri = "/webhooks/compliance"

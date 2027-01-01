@@ -1,0 +1,89 @@
+<div class="wg-form" data-wg-endpoint="{{ block.settings.proxy_path | escape }}" {{ block.shopify_attributes }}>
+  <h2>{{ block.settings.heading | escape }}</h2>
+  <p>Request a wholesale account. Submission does not guarantee approval.</p>
+  <p class="wg-privacy"></p>
+  <form>
+    <div hidden aria-hidden="true"><label>Leave this field empty<input name="contactFax" tabindex="-1" autocomplete="off"></label></div>
+    <p class="wg-progress" aria-live="polite"></p>
+    <fieldset><legend>Business information</legend>
+      <label>Registered legal name<input name="business" required maxlength="200"></label>
+      <label>Trading name<input name="tradingName" maxlength="200"></label>
+      <label>Registration number<input name="registration" maxlength="100"></label>
+      <label>Business type<input name="businessType" maxlength="100"></label>
+      <label>Years in business<input name="yearsInBusiness" type="number" min="0" max="300"></label>
+      <label>Industry<input name="industry" maxlength="100"></label>
+      <label>Website<input name="website" type="url"></label>
+      <label>Country code<input name="country" required pattern="[A-Z]{2}" placeholder="US" maxlength="2"></label>
+    </fieldset>
+    <fieldset hidden><legend>Primary contact</legend>
+      <label>First name<input name="firstName" required maxlength="100"></label>
+      <label>Last name<input name="lastName" required maxlength="100"></label>
+      <label>Business email<input name="email" type="email" required maxlength="254"></label>
+      <label>Phone<input name="phone" type="tel"></label>
+      <label>Job title<input name="jobTitle" maxlength="100"></label>
+      <label>Purchasing responsibility<input name="purchasingResponsibility" maxlength="200"></label>
+    </fieldset>
+    <fieldset hidden><legend>Business location</legend>
+      <label>Location name<input name="locationName" maxlength="150"></label>
+      <label>Billing country code<input name="billingCountry" pattern="[A-Z]{2}" maxlength="2"></label>
+      <label>Billing address<input name="address" required maxlength="500"></label>
+      <label>City<input name="city" required maxlength="100"></label>
+      <label>Postal code<input name="postalCode" required maxlength="30"></label>
+      <label>State or province<input name="zone" maxlength="100"></label>
+      <label>Shipping address (if different)<input name="shipping" maxlength="500"></label>
+      <label>Shipping city<input name="shippingCity"></label><label>Shipping postal code<input name="shippingPostal"></label>
+      <label>Shipping state<input name="shippingZone"></label><label>Shipping country code<input name="shippingCountry" pattern="[A-Z]{2}"></label>
+      <div class="wg-locations"></div><button type="button" class="wg-add">Add location</button>
+      <template class="wg-location-template"><fieldset><legend>Additional location</legend>
+       <label>Name<input data-key="name" required></label><label>Address<input data-key="address" required></label>
+       <label>City<input data-key="city" required></label><label>Postal code<input data-key="postalCode" required></label>
+       <label>State or province<input data-key="zone"></label><label>Country code<input data-key="country" required pattern="[A-Z]{2}"></label>
+       <button type="button" class="wg-remove">Remove location</button>
+      </fieldset></template>
+    </fieldset>
+    <fieldset hidden><legend>Purchasing</legend>
+      <label>Estimated monthly volume<input name="volume"></label>
+      <label>Requested payment terms<input name="terms" maxlength="100"></label>
+      <label>Preferred purchasing method<input name="purchasingMethod" maxlength="100"></label>
+      <label>Expected product categories<input name="productCategories" maxlength="500"></label>
+      <label>Purchasing frequency<input name="purchasingFrequency" maxlength="100"></label>
+      <label>Additional purchasing notes<textarea name="purchasingNotes" maxlength="2000"></textarea></label>
+    </fieldset>
+    <fieldset hidden><legend>Tax information</legend>
+      <label>Tax registration number<input name="taxNumber"></label>
+      <label>VAT number<input name="vatNumber" maxlength="100"></label>
+      <label>Certificate jurisdiction<input name="certificateJurisdiction" maxlength="100"></label>
+      <label>Certificate number<input name="certificateNumber" maxlength="100"></label>
+      <label>Certificate issue date<input name="certificateIssued" type="date"></label>
+      <label>Resale certificate (PDF, JPEG or PNG, up to 5 MB)<input name="certificate" type="file" accept="application/pdf,image/jpeg,image/png"></label>
+      <label>Certificate expiry, if applicable<input name="certificateExpiry" type="date"></label>
+    </fieldset>
+    <fieldset hidden><legend>Trade references</legend>
+      <label>Supplier name<input name="supplierName" maxlength="150"></label>
+      <label>Supplier contact<input name="supplierContact" maxlength="254"></label>
+      <label>Business relationship<input name="supplierRelationship" maxlength="200"></label>
+      <label>Reference notes<textarea name="supplierNotes" maxlength="1000"></textarea></label>
+    </fieldset>
+    <fieldset hidden><legend>Review and submit</legend><div class="wg-review"></div>
+      <div class="wg-challenge"></div>
+      <label><input name="consent" type="checkbox" value="yes" required> <span class="wg-consent">I consent to the processing of this application for review.</span></label>
+    </fieldset>
+    <p class="wg-error" role="alert"></p>
+    <progress class="wg-upload" hidden max="100" value="0" aria-label="Upload progress"></progress>
+    <button type="button" class="wg-back">Back</button>
+    <button type="submit" class="wg-next">Continue</button>
+  </form>
+  <noscript>Please enable JavaScript to submit an application.</noscript>
+</div>
+{{ 'wholesale.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wholesale.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Wholesale application",
+  "target": "section",
+  "settings": [
+    {"type":"text","id":"heading","label":"Heading","default":"Trade account application"},
+    {"type":"text","id":"proxy_path","label":"App proxy path","default":"/apps/wholesale"}
+  ]
+}
+{% endschema %}
