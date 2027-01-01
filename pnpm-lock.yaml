@@ -47,11 +47,11 @@ importers:
         specifier: ^4.0.7
         version: 4.0.7(react-dom@18.3.1(react@18.3.1))(react-router@7.18.8(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
       '@shopify/shopify-app-session-storage':
-        specifier: 7.0.7
-        version: 7.0.7(@shopify/shopify-api@15.1.5)
+        specifier: 7.0.8
+        version: 7.0.8(@shopify/shopify-api@15.1.5)
       '@shopify/shopify-app-session-storage-postgresql':
         specifier: 9.0.3
-        version: 9.0.3(@shopify/shopify-api@15.1.5)(@shopify/shopify-app-session-storage@7.0.7(@shopify/shopify-api@15.1.5))
+        version: 9.0.3(@shopify/shopify-api@15.1.5)(@shopify/shopify-app-session-storage@7.0.8(@shopify/shopify-api@15.1.5))
       dotenv:
         specifier: 18.0.10
         version: 18.0.10
@@ -2008,8 +2008,8 @@ packages:
       '@shopify/shopify-api': ^15.0.0
       '@shopify/shopify-app-session-storage': ^7.0.0
 
-  '@shopify/shopify-app-session-storage@7.0.7':
-    resolution: {integrity: sha512-RCRC9y8L2HnNORNLke8C/qzBjkSc5wVUP/Kv56dIm2LDpl9B6KqBXgFyKMx6xcwC3vt56FXNIAS+eub6rCuEnw==}
+  '@shopify/shopify-app-session-storage@7.0.8':
+    resolution: {integrity: sha512-j5F2b+03JACzkcDbjpQDfG2SQSgJwIMjrP6TzjOURz67kEKorgn5/dxU+zBzed/VC57wNtuB/dADoGwXh2jDvQ==}
     peerDependencies:
       '@shopify/shopify-api': ^15.0.0
 
@@ -6819,7 +6819,7 @@ snapshots:
     dependencies:
       '@shopify/admin-api-client': 2.0.1
       '@shopify/shopify-api': 15.1.5
-      '@shopify/shopify-app-session-storage': 7.0.7(@shopify/shopify-api@15.1.5)
+      '@shopify/shopify-app-session-storage': 7.0.8(@shopify/shopify-api@15.1.5)
       '@shopify/storefront-api-client': 2.0.1
       compare-versions: 6.1.1
       isbot: 5.2.6
@@ -6827,16 +6827,16 @@ snapshots:
       react-dom: 18.3.1(react@18.3.1)
       react-router: 7.18.8(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
 
-  '@shopify/shopify-app-session-storage-postgresql@9.0.3(@shopify/shopify-api@15.1.5)(@shopify/shopify-app-session-storage@7.0.7(@shopify/shopify-api@15.1.5))':
+  '@shopify/shopify-app-session-storage-postgresql@9.0.3(@shopify/shopify-api@15.1.5)(@shopify/shopify-app-session-storage@7.0.8(@shopify/shopify-api@15.1.5))':
     dependencies:
       '@shopify/shopify-api': 15.1.5
-      '@shopify/shopify-app-session-storage': 7.0.7(@shopify/shopify-api@15.1.5)
+      '@shopify/shopify-app-session-storage': 7.0.8(@shopify/shopify-api@15.1.5)
       pg: 8.23.1
       pg-connection-string: 2.14.1
     transitivePeerDependencies:
       - pg-native
 
-  '@shopify/shopify-app-session-storage@7.0.7(@shopify/shopify-api@15.1.5)':
+  '@shopify/shopify-app-session-storage@7.0.8(@shopify/shopify-api@15.1.5)':
     dependencies:
       '@shopify/shopify-api': 15.1.5
 
