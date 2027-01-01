@@ -1,0 +1,108 @@
+{
+  "name": "shopify-wholesale-gate",
+  "private": true,
+  "scripts": {
+    "build": "react-router build",
+    "dev": "react-router dev --port 3000",
+    "config:link": "shopify app config link",
+    "generate": "shopify app generate",
+    "deploy": "shopify app deploy",
+    "config:use": "shopify app config use",
+    "env": "shopify app env",
+    "start": "react-router-serve ./build/server/index.js",
+    "docker-start": "pnpm setup && pnpm start",
+    "setup": "prisma generate && prisma migrate deploy",
+    "lint": "eslint app workers prisma tests",
+    "shopify": "shopify",
+    "prisma": "prisma",
+    "graphql-codegen": "graphql-codegen",
+    "vite": "vite",
+    "typecheck": "react-router typegen && tsc --noEmit",
+    "shopify:dev": "shopify app dev",
+    "worker": "tsx workers/index.ts",
+    "seed": "tsx prisma/seed.ts",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "graphql:validate": "node scripts/validate-graphql.mjs",
+    "security:scan": "node scripts/check-secrets.mjs",
+    "demo:configure": "node scripts/configure-demo.mjs",
+    "test:e2e": "playwright test",
+    "test:integration": "RUN_DB_TESTS=true vitest run tests/integration",
+    "format:check": "prettier --check app workers prisma/*.ts tests scripts",
+    "postinstall": "prisma generate",
+    "graphql:codegen": "graphql-codegen --config codegen.ts"
+  },
+  "type": "module",
+  "engines": {
+    "node": "^22.20.0 || >=24.5.0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1194.0",
+    "@aws-sdk/s3-request-presigner": "3.1194.0",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "@react-router/dev": "7.18.8",
+    "@react-router/node": "7.18.8",
+    "@react-router/serve": "7.18.8",
+    "@shopify/app-bridge-react": "^4.2.4",
+    "@shopify/shopify-api": "15.1.5",
+    "@shopify/shopify-app-react-router": "^4.0.7",
+    "@shopify/shopify-app-session-storage": "7.0.7",
+    "@shopify/shopify-app-session-storage-postgresql": "9.0.3",
+    "dotenv": "18.0.10",
+    "graphql": "16.15.0",
+    "isbot": "^5.1.31",
+    "nodemailer": "10.6.8",
+    "pg": "8.23.1",
+    "pg-boss": "12.43.0",
+    "prisma": "7.10.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router": "7.18.8",
+    "tsx": "4.23.16",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@graphql-codegen/cli": "8.0.0",
+    "@graphql-codegen/typescript": "7.0.2",
+    "@graphql-codegen/typescript-operations": "7.0.5",
+    "@playwright/test": "1.66.1",
+    "@shopify/cli": "5.2.8",
+    "@shopify/polaris-types": "^2.0.0",
+    "@types/node": "^25.5.2",
+    "@types/nodemailer": "8.0.2",
+    "@types/pg": "8.23.1",
+    "@types/react": "^18.3.25",
+    "@types/react-dom": "^18.3.7",
+    "axe-core": "4.14.1",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vite": "^7.3.1",
+    "vitest": "5.1.2"
+  },
+  "workspaces": {
+    "packages": [
+      "extensions/*"
+    ]
+  },
+  "trustedDependencies": [
+    "@shopify/plugin-cloudflare"
+  ],
+  "overrides": {
+    "p-map": "^4.0.0",
+    "qs": "^6.16.0"
+  },
+  "resolutions": {
+    "qs": "^6.16.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "qs": "^6.16.0",
+      "effect": "3.22.1",
+      "graphql-config>minimatch": "11.0.10"
+    }
+  },
+  "packageManager": "pnpm@10.6.3"
+}

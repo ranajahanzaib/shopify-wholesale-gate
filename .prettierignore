@@ -1,0 +1,9 @@
+node_modules
+build
+.react-router
+app/generated
+graphql/admin-2026-10.graphql
+pnpm-lock.yaml
+.local-vault
+
+PLAN.md
