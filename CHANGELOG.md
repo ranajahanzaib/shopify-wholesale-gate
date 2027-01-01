@@ -1,7 +1,11 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+Changes are recorded here by release. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and uses [Semantic Versioning](https://semver.org/).
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+## Unreleased
 
-## [Unreleased]
+### Added
+
+- Shopify B2B application, review and provisioning workflows.
+- Private evidence management, expiration reminders and reapproval.
+- Optional payment customization and a credential-free local demonstration.

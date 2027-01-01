@@ -1,26 +1,26 @@
 ---
 name: Bug report
-about: Create a report to help us improve
-title: ''
+about: Report an unexpected behavior
+title: ""
 labels: bug
-assignees: ''
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+## Description
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. See error
+Describe the problem and its impact.
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+## Steps to reproduce
 
-**Environment**
-- OS: [e.g. macOS 26.4.1, Windows 11, Ubuntu 24.04.4]
-- Version: [e.g. 1.0.0]
+List the steps using fictional data.
 
-**Additional context**
-Add any other context or screenshots here.
+## Expected behavior
+
+Describe what should happen.
+
+## Environment
+
+Include the application version, operating system and relevant Shopify plan if applicable.
+
+## Additional context
+
+Include sanitized logs or screenshots. Report vulnerabilities through the private security advisory channel.
