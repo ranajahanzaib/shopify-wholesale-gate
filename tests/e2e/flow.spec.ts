@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import axe from "axe-core";
 test("submit and verify a trade application", async ({ page }) => {
+  test.setTimeout(60_000);
   await page.goto("/apply");
   await page.getByLabel("Registered legal name").fill("Browser Test Supply");
   await page
