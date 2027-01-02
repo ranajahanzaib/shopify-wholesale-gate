@@ -1,5 +1,8 @@
 name: Continuous integration
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 jobs:
   checks:
     runs-on: ubuntu-latest
@@ -17,7 +20,7 @@ jobs:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/wholesale
       WHOLESALE_DEMO: "true"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 26.15.1

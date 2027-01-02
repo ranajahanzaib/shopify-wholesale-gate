@@ -70,7 +70,7 @@ test("review a commercial change and resolve expired evidence", async ({
           ).state,
       )
       .toBe("Complete");
-    await page.reload();
+    await page.goto("/app/companies/" + app.id);
     await expect(page.getByText("Terms · Net 60")).toBeVisible();
     const file = new File(
       ["%PDF-1.7 fictional test document"],
