@@ -7,10 +7,8 @@ describe.skipIf(
   !process.env.RUN_DB_TESTS || process.env.WHOLESALE_DEMO !== "true",
 )("demo provisioning", () => {
   it("claims an approved workflow once and verifies the simulated account", async () => {
-    const shop = await db.shop.upsert({
-      where: { domain: "demo.invalid" },
-      create: { domain: "demo.invalid" },
-      update: {},
+    const shop = await db.shop.create({
+      data: { domain: randomUUID() + ".test" },
     });
     const app = await submit(shop.id, {
       business: "Test " + randomUUID(),
@@ -42,6 +40,7 @@ describe.skipIf(
     } finally {
       await db.decision.deleteMany({ where: { applicationId: app.id } });
       await db.workflow.deleteMany({ where: { applicationId: app.id } });
+      await db.companySync.deleteMany({ where: { applicationId: app.id } });
       await db.application.delete({ where: { id: app.id } });
       await db.token.deleteMany({
         where: {
@@ -61,6 +60,7 @@ describe.skipIf(
       await db.auditEvent.deleteMany({
         where: { shopId: shop.id, entity: app.id },
       });
+      await db.shop.delete({ where: { id: shop.id } });
     }
   });
 });
