@@ -8,7 +8,7 @@ describe.skipIf(
 )("demo provisioning", () => {
   it("claims an approved workflow once and verifies the simulated account", async () => {
     const shop = await db.shop.create({
-      data: { domain: randomUUID() + ".test" },
+      data: { domain: "plus.demo.invalid" },
     });
     const app = await submit(shop.id, {
       business: "Test " + randomUUID(),
